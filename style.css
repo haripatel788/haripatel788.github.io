@@ -26,8 +26,8 @@
   --text: #ededed;
   --text-2: #a1a1a1;
   --text-3: #6e6e6e;
-  --accent: #c5f82a;
-  --accent-ink: #c5f82a;
+  --accent: #b09fce;
+  --accent-ink: #c4b5e0;
   --on-accent: #0a0a0a;
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
@@ -42,8 +42,8 @@
   --text: #111111;
   --text-2: #555555;
   --text-3: #7a7a7a;
-  --accent: #c5f82a;
-  --accent-ink: #3f6212;
+  --accent: #b09fce;
+  --accent-ink: #6b5a8e;
   --on-accent: #0a0a0a;
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
   color-scheme: light;
@@ -70,6 +70,17 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 
 .skip-link { position: absolute; left: var(--s4); top: -100px; z-index: 300; padding: var(--s2) var(--s4); background: var(--accent); color: var(--on-accent); border-radius: var(--r-sm); }
 .skip-link:focus { top: var(--s4); }
+
+/* cursor */
+.cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; opacity: 0; border-radius: 50%; will-change: transform; transition: opacity var(--dur-fast), width var(--dur) var(--ease-out), height var(--dur) var(--ease-out), margin var(--dur) var(--ease-out), background-color var(--dur), border-color var(--dur); }
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--accent); }
+.cursor-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent); }
+.cursor-dot.is-visible, .cursor-ring.is-visible { opacity: 1; }
+.cursor-ring.is-hovering { width: 52px; height: 52px; margin: -26px 0 0 -26px; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.cursor-ring.is-pressed { width: 26px; height: 26px; margin: -13px 0 0 -13px; background: color-mix(in srgb, var(--accent) 25%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  body.cursor-ready, body.cursor-ready a, body.cursor-ready button { cursor: none; }
+}
 
 /* buttons */
 .btn {

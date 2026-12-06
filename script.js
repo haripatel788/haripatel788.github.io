@@ -18,6 +18,36 @@ themeButtons.forEach(b => b.addEventListener('click', () => {
 }));
 darkQuery.addEventListener('change', () => { if (themePref === 'system') applyTheme('system'); });
 
+// cursor: dot follows the pointer exactly, ring trails behind
+const cursorDot = document.querySelector('.cursor-dot');
+const cursorRing = document.querySelector('.cursor-ring');
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion && cursorDot && cursorRing) {
+  document.body.classList.add('cursor-ready');
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  const render = () => {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    cursorRing.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    requestAnimationFrame(render);
+  };
+  window.addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursorDot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    cursorDot.classList.add('is-visible');
+    cursorRing.classList.add('is-visible');
+  }, { passive: true });
+  document.addEventListener('pointerover', e => {
+    cursorRing.classList.toggle('is-hovering', Boolean(e.target.closest('a, button, .feature, .project-row')));
+  });
+  document.addEventListener('pointerdown', () => cursorRing.classList.add('is-pressed'));
+  document.addEventListener('pointerup', () => cursorRing.classList.remove('is-pressed'));
+  document.documentElement.addEventListener('mouseleave', () => {
+    cursorDot.classList.remove('is-visible');
+    cursorRing.classList.remove('is-visible');
+  });
+  requestAnimationFrame(render);
+}
+
 // mobile menu
 const hamBtn = document.getElementById('hamBtn');
 const mobileMenu = document.getElementById('mobileMenu');
