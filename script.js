@@ -37,7 +37,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMo
     cursorRing.classList.add('is-visible');
   }, { passive: true });
   document.addEventListener('pointerover', e => {
-    cursorRing.classList.toggle('is-hovering', Boolean(e.target.closest('a, button, .feature, .project-row')));
+    cursorRing.classList.toggle('is-hovering', Boolean(e.target.closest('a, button, .feature, .project')));
   });
   document.addEventListener('pointerdown', () => cursorRing.classList.add('is-pressed'));
   document.addEventListener('pointerup', () => cursorRing.classList.remove('is-pressed'));
