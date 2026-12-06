@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -85,20 +85,45 @@
     </div>
   </section>
 
-  <section class="showcase" id="showcase" aria-label="MarketPulse preview">
+  <section class="showcase" id="showcase" aria-label="A few things I've built">
     <div class="showcase-stage">
-      <div class="showcase-card" id="showcaseCard">
-        <div class="window-bar">
-          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="window-url mono">marketpulse-ba4x.onrender.com</span>
+      <div class="montage" id="showcaseCard">
+        <div class="win win-back">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-url mono">sixth-and-market</span>
+          </div>
+          <img src="sixthandmarket-screenshot.jpg" alt="Sixth and Market map of Philadelphia broadband coverage" loading="lazy">
         </div>
-        <img src="marketpulse-screenshot.png" alt="MarketPulse forecast for AAPL showing 80% and 95% price ranges" loading="lazy">
+        <div class="win win-main">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-url mono">marketpulse-ba4x.onrender.com</span>
+          </div>
+          <img src="marketpulse-screenshot.png" alt="MarketPulse forecast for AAPL showing 80% and 95% price ranges" loading="lazy">
+        </div>
+        <div class="win win-term" aria-hidden="true">
+          <div class="window-bar">
+            <span class="window-dots"><i></i><i></i><i></i></span>
+            <span class="window-url mono">~/projects</span>
+          </div>
+          <pre class="term mono"><span class="dim">$</span> ls ~/projects
+<span class="t-acc">marketpulse/</span>        novus/
+<span class="t-acc">sixth-and-market/</span>   prepgo/
+session/            smaranam/
+call-reminder-bot/  java-rpg/
+<span class="dim">$</span> cat now.txt
+building novus, beta at drexel lebow
+undergrad research, drexel
+cs + ai/ml minor, class of 2030
+<span class="dim">$</span> <span class="caret"></span></pre>
+        </div>
       </div>
     </div>
     <div class="showcase-stats">
-      <div><span class="stat-num mono" data-count="112.7" data-decimals="1" data-suffix="K">112.7K</span><span class="stat-label">backtested forecasts</span></div>
-      <div><span class="stat-num mono" data-count="86" data-suffix="%">86%</span><span class="stat-label">of held-out stocks beat the EWMA baseline</span></div>
-      <div><span class="stat-num mono" data-count="81" data-suffix="%">81%</span><span class="stat-label">of closes inside the 80% range</span></div>
+      <div><span class="stat-num mono" data-count="7">7</span><span class="stat-label">projects shipped, most with real users</span></div>
+      <div><span class="stat-num mono" data-count="112.7" data-decimals="1" data-suffix="K">112.7K</span><span class="stat-label">forecasts backtested for MarketPulse</span></div>
+      <div><span class="stat-num mono">9/52</span><span class="stat-label">teams at Philly Codefest 2026</span></div>
     </div>
   </section>
 
@@ -338,6 +363,6 @@
     <span class="mono">© 2026</span>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
