@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -70,7 +70,6 @@
 
   <section id="hero" class="hero">
     <div class="hero-text">
-      <p class="status-pill fade-in" style="--d: 0.1s"><i aria-hidden="true"></i>Open to co-op roles</p>
       <h1 class="hero-title" data-split>
         <span class="line">Hi, I'm Hari.</span>
         <span class="line soft">I build full-stack apps and ML tools that people actually use.</span>
@@ -90,26 +89,6 @@
     </figure>
   </section>
 
-  <section class="now" aria-label="What I'm doing right now">
-    <ul class="now-list stagger">
-      <li>
-        <span class="now-when mono">Since Apr 2026</span>
-        <strong>Co-founding Novus</strong>
-        <span>Finance recruiting prep for students without the connections.</span>
-      </li>
-      <li>
-        <span class="now-when mono">Since Dec 2026</span>
-        <strong>Open source at Hugging Face</strong>
-        <span>Fixing agent memory, token tracking, and timeout bugs.</span>
-      </li>
-      <li>
-        <span class="now-when mono">Since Oct 2026</span>
-        <strong>Research at Drexel</strong>
-        <span>Vision-language models for structural damage analysis.</span>
-      </li>
-    </ul>
-  </section>
-
   <section class="showcase" id="showcase" aria-label="A few things I've built">
     <div class="showcase-stage">
       <div class="montage" id="showcaseCard">
@@ -125,28 +104,19 @@
             <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="window-url mono">marketpulse-ba4x.onrender.com</span>
           </div>
-          <img src="marketpulse-screenshot.webp" alt="MarketPulse forecast for AAPL showing 80% and 95% price ranges" loading="lazy">
+          <img src="marketpulse-screenshot.webp?v=3" alt="MarketPulse landing page with a 30-day AAPL forecast cone" loading="lazy">
         </div>
-        <div class="win win-term" aria-hidden="true">
+        <div class="win win-term win-prep">
           <div class="window-bar">
-            <span class="window-dots"><i></i><i></i><i></i></span>
-            <span class="window-url mono">~/projects</span>
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-url mono">prep-go.vercel.app</span>
           </div>
-          <pre class="term mono"><span class="t-dim">$</span> ls ~/projects
-<span class="t-acc">marketpulse/</span>        novus/
-<span class="t-acc">sixth-and-market/</span>   prepgo/
-session/            smaranam/
-call-reminder-bot/  java-rpg/
-<span class="t-dim">$</span> cat now.txt
-building novus, beta at drexel lebow
-open source @ hugging face
-undergrad research, drexel
-<span class="t-dim">$</span> <span class="caret"></span></pre>
+          <img src="prepgo-screenshot.webp?v=2" alt="PrepGo SAT prep homepage with a projected score card" loading="lazy">
         </div>
       </div>
     </div>
     <div class="showcase-stats">
-      <div><span class="stat-num mono" data-count="7">7</span><span class="stat-label">projects shipped, most with real users</span></div>
+      <div><span class="stat-num mono" data-count="30">30</span><span class="stat-label">active users on PrepGo</span></div>
       <div><span class="stat-num mono" data-count="112.7" data-decimals="1" data-suffix="K">112.7K</span><span class="stat-label">forecasts backtested for MarketPulse</span></div>
       <div><span class="stat-num mono">9/52</span><span class="stat-label">teams at Philly Codefest 2026</span></div>
     </div>
@@ -161,11 +131,11 @@ undergrad research, drexel
     <div class="featured">
       <article class="feature feature-wide reveal">
         <a class="feature-media" href="https://marketpulse-ba4x.onrender.com" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <img src="marketpulse-screenshot.webp" alt="" loading="lazy">
+          <img src="marketpulse-screenshot.webp?v=3" alt="" loading="lazy">
         </a>
         <div class="feature-body">
           <div class="feature-top">
-            <h3>MarketPulse</h3>
+            <h3>MarketPulse <span class="role">Developer</span></h3>
             <span class="tags mono">Python · FastAPI · Pandas · Supabase</span>
           </div>
           <p>Forecasts how much a stock is likely to move over the next 1 to 30 trading days, with 80% and 95% price ranges. Each stock gets its own HAR volatility model fit on 10 years of prices. Backtested on 112,700 predictions across 490 S&amp;P 500 stocks.</p>
@@ -187,7 +157,7 @@ undergrad research, drexel
         </a>
         <div class="feature-body">
           <div class="feature-top">
-            <h3>Sixth &amp; Market</h3>
+            <h3>Sixth &amp; Market <span class="role">Developer</span></h3>
             <span class="tags mono">React · TypeScript · Express · Groq · Leaflet</span>
           </div>
           <p>Built in 11 hours at Philly Codefest 2026. An LLM sorts Philadelphia 311 complaints through an Express proxy so the API key stays on the server, and a Leaflet map layers FCC broadband, Census tracts, and complaints to show where internet access is worst.</p>
@@ -196,17 +166,18 @@ undergrad research, drexel
             <li><span class="mono">11h</span>idea to demo</li>
           </ul>
           <div class="links">
+            <a class="link" href="https://sixthandmarket.vercel.app" target="_blank" rel="noopener noreferrer">Live site ↗</a>
             <a class="link" href="https://github.com/haripatel788/codefest2026" target="_blank" rel="noopener noreferrer">Repo ↗</a>
           </div>
         </div>
       </article>
       <article class="feature reveal">
         <a class="feature-media" href="https://prep-go.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1">
-          <img src="prepgo-screenshot.webp" alt="" loading="lazy">
+          <img src="prepgo-screenshot.webp?v=2" alt="" loading="lazy">
         </a>
         <div class="feature-body">
           <div class="feature-top">
-            <h3>PrepGo</h3>
+            <h3>PrepGo <span class="role">Developer</span></h3>
             <span class="tags mono">Next.js · TypeScript · Tailwind · Vercel</span>
           </div>
           <p>A full-stack SAT prep platform I built and deployed with two teammates. When the server started crashing under load from database connection pool exhaustion, I fixed it with a per-session rate limiter.</p>
@@ -216,6 +187,7 @@ undergrad research, drexel
           </ul>
           <div class="links">
             <a class="link" href="https://prep-go.vercel.app" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+            <a class="link" href="https://github.com/haripatel788/PrepGo" target="_blank" rel="noopener noreferrer">Repo ↗</a>
           </div>
         </div>
       </article>
@@ -224,24 +196,26 @@ undergrad research, drexel
     <h3 class="sub-title reveal">More projects</h3>
     <ul class="project-grid stagger">
       <li class="project">
-        <div class="project-top"><h4>Session</h4><a class="link" href="https://sessionapp.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Session live site">↗</a></div>
+        <div class="project-top"><h4>Session <span class="role">Developer</span></h4><a class="link" href="https://sessionapp.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Session live site">↗</a></div>
         <p>A productivity app with Clerk auth and protected pages, Prisma for the database, and server-side rendering so pages load quickly.</p>
         <span class="tags mono">Next.js · Prisma</span>
+        <a class="link small" href="https://github.com/haripatel788/Session" target="_blank" rel="noopener noreferrer">Repo ↗</a>
       </li>
       <li class="project">
-        <div class="project-top"><h4>CallReminderBot</h4><a class="link" href="https://github.com/haripatel788/weekly-call-reminder" target="_blank" rel="noopener noreferrer" aria-label="CallReminderBot repo">↗</a></div>
+        <div class="project-top"><h4>CallReminderBot <span class="role">Developer</span></h4><a class="link" href="https://github.com/haripatel788/weekly-call-reminder" target="_blank" rel="noopener noreferrer" aria-label="CallReminderBot repo">↗</a></div>
         <p>Telegram bot that assigns weekly call roles fairly, skipping last week's people and anyone on vacation. Runs on a GitHub Actions schedule, so there's no server.</p>
         <span class="tags mono">Python · GitHub Actions</span>
       </li>
       <li class="project">
-        <div class="project-top"><h4>Smaranam</h4><a class="link" href="https://smaranam.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Smaranam live site">↗</a></div>
+        <div class="project-top"><h4>Smaranam <span class="role">Developer</span></h4><a class="link" href="https://smaranam.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Smaranam live site">↗</a></div>
         <p>A community site for religious education. Firebase Realtime Database means changes show up for everyone right away.</p>
         <span class="tags mono">Firebase · JavaScript</span>
       </li>
       <li class="project">
-        <div class="project-top"><h4>Java RPG</h4><a class="link" href="https://codehs.com/sandbox/id/rpg-Cq6Ldt/run" target="_blank" rel="noopener noreferrer" aria-label="Play Java RPG">↗</a></div>
+        <div class="project-top"><h4>Java RPG <span class="role">Developer</span></h4><a class="link" href="https://codehs.com/sandbox/id/rpg-Cq6Ldt/run" target="_blank" rel="noopener noreferrer" aria-label="Play Java RPG">↗</a></div>
         <p>A text-based RPG I wrote to practice OOP, using inheritance and polymorphism. The story branches based on what you type.</p>
         <span class="tags mono">Java · OOP</span>
+        <a class="link small" href="https://github.com/haripatel788/java-rpg" target="_blank" rel="noopener noreferrer">Repo ↗</a>
       </li>
     </ul>
   </section>
@@ -249,12 +223,11 @@ undergrad research, drexel
   <section id="novus" class="section">
     <div class="novus">
       <div class="novus-text">
-        <h2 class="section-title reveal">Co-founding Novus</h2>
-        <p class="reveal">I'm building <strong>Novus</strong> with <a href="https://www.linkedin.com/in/rishabh-teegavarapu/" target="_blank" rel="noopener noreferrer" class="inline-link">Rishabh Teegavarapu</a> and <a href="https://www.linkedin.com/in/anantheshwar-elumalai/" target="_blank" rel="noopener noreferrer" class="inline-link">Anantheshwar Elumalai</a>. Students at non-target schools don't have a clear path into investment banking or private equity. Wall Street Prep, WSO, and BIWS help, but they mostly assume you already have the connections.</p>
-        <p class="reveal">Novus gives each student a personalized recruiting plan and access to 10 industry advisors who act as mentors. I built the multi-tenant Supabase backend and an LLM grading pipeline with Llama 3.3 70B. We've talked with people at Deutsche Bank, JPMorgan, BlackRock, and Vanguard, and the beta starts at Drexel's LeBow College of Business.</p>
+        <h2 class="section-title reveal">Novus <span class="role">Founder</span></h2>
+        <p class="reveal">I built the backend for Novus: a multi-tenant Supabase schema with 40 Postgres tables, where row-level security keeps each university's data isolated, and an LLM grading pipeline on Llama 3.3 70B that scores practice interview answers within 2 points of manual grades on 37 of 40 test questions.</p>
+        <p class="reveal">Novus helps students at non-target schools recruit for investment banking and private equity, with a personalized plan and 10 industry advisors as mentors. I'm building it with <a href="https://www.linkedin.com/in/rishabh-teegavarapu/" target="_blank" rel="noopener noreferrer" class="inline-link">Rishabh Teegavarapu</a> and <a href="https://www.linkedin.com/in/anantheshwar-elumalai/" target="_blank" rel="noopener noreferrer" class="inline-link">Anantheshwar Elumalai</a>, and the beta starts at Drexel's LeBow College of Business.</p>
         <div class="novus-ctas reveal">
-          <a href="https://forms.cloud.microsoft/r/g56rkn1s84" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Recruiting for finance? Take our survey ↗</a>
-          <a href="https://www.linkedin.com/company/novusfinanceprep/" target="_blank" rel="noopener noreferrer" class="link">Novus on LinkedIn ↗</a>
+          <a href="https://www.linkedin.com/company/novusfinanceprep/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Novus on LinkedIn ↗</a>
         </div>
       </div>
       <dl class="novus-metrics stagger">
@@ -271,6 +244,7 @@ undergrad research, drexel
       <h2 class="section-title reveal">Experience</h2>
     </header>
     <div class="exp-layout">
+      <div>
       <ol class="timeline stagger">
         <li>
           <time class="mono">Dec 2026 – now</time>
@@ -289,10 +263,13 @@ undergrad research, drexel
         <li>
           <time class="mono">Apr 2026 – now</time>
           <div>
-            <h3>Co-Founder <span>· Novus</span></h3>
+            <h3>Founder <span>· Novus</span></h3>
             <p>Multi-tenant Supabase backend with a 40-table schema and row-level security, plus LLM grading that matched manual grades on 37 of 40 test questions.</p>
           </div>
         </li>
+      </ol>
+      <h3 class="sub-title exp-sub reveal">Leadership</h3>
+      <ol class="timeline stagger">
         <li>
           <time class="mono">Sep 2025 – now</time>
           <div>
@@ -301,6 +278,7 @@ undergrad research, drexel
           </div>
         </li>
       </ol>
+      </div>
       <aside class="side-card reveal">
         <h3>Education</h3>
         <p><strong>Drexel University</strong><br>B.S. Computer Science, minor in AI &amp; ML<br>Pennoni Honors College · Expected Jun 2030</p>
@@ -340,7 +318,7 @@ undergrad research, drexel
       <h2 class="contact-title" data-split>
         <span class="line">Let's work together.</span>
       </h2>
-      <p class="contact-sub reveal">I'm looking for co-op roles in software engineering and ML. Email or LinkedIn is the best way to reach me.</p>
+      <p class="contact-sub reveal">I'm looking for software engineering co-op roles in backend, full-stack, or ML. I'm based in Philadelphia. Email or LinkedIn is the best way to reach me.</p>
       <div class="contact-actions reveal">
         <button class="btn btn-light" id="emailBtn" type="button" aria-label="Copy email address haririteshpatel@gmail.com">
           <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
