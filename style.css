@@ -269,6 +269,20 @@ ul, ol { list-style: none; }
 .timeline h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
 .timeline h3 span { font-weight: 500; color: var(--text-2); }
 .timeline p { font-size: 0.95rem; color: var(--text-2); margin-top: var(--s1); max-width: 62ch; }
+@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.offer-card { position: relative; isolation: isolate; margin-top: var(--s6); padding: var(--s6); border-radius: var(--r-lg); background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), var(--surface) 55%); box-shadow: 0 20px 60px color-mix(in srgb, var(--accent) 22%, transparent); overflow: hidden; }
+.offer-card::before { content: ''; position: absolute; inset: 0; z-index: -1; padding: 1.5px; border-radius: inherit; background: conic-gradient(from var(--angle), transparent 0 55%, #0070f2 70%, var(--accent) 85%, transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 6s linear infinite; }
+.offer-card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat; animation: glaze 5s ease-in-out infinite; pointer-events: none; }
+.offer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s4); }
+.offer-badge { display: inline-flex; align-items: center; gap: var(--s2); padding: 4px 12px; border-radius: var(--r-full); font-size: 0.78rem; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.offer-logo { width: 84px; height: auto; }
+.offer-card h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; }
+.offer-card h3 span { font-weight: 500; color: var(--text-2); }
+.offer-card p { font-size: 0.98rem; color: var(--text-2); margin-top: var(--s2); max-width: 62ch; }
+.offer-tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
+.offer-tags li { font-size: 0.78rem; padding: 3px 10px; border-radius: var(--r-full); border: 1px solid var(--border); color: var(--text-2); background: var(--surface); }
+@keyframes spin { to { --angle: 360deg; } }
+@keyframes glaze { 0%, 40% { background-position: -150% 0; } 100% { background-position: 250% 0; } }
 .side-card { position: sticky; top: 100px; padding: var(--s5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
 .side-card h3 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); margin-bottom: var(--s3); }
 .side-card h3:not(:first-child) { margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--border); }
@@ -307,6 +321,7 @@ ul, ol { list-style: none; }
 .contact-card { position: relative; overflow: hidden; text-align: center; padding: clamp(48px, 9vw, 104px) var(--gutter); border-radius: 28px; background: #221a2d; color: #fff; }
 .contact-card::before { content: ''; position: absolute; inset: -40% -10% auto; height: 120%; background: radial-gradient(ellipse at top, rgba(176, 159, 206, 0.35), transparent 60%); pointer-events: none; }
 .contact-card > * { position: relative; }
+.contact-logo { display: block; width: clamp(140px, 22vw, 200px); height: auto; margin: 0 auto var(--s5); }
 .contact-title { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1.02; margin-bottom: var(--s4); }
 .contact-title .line { display: block; }
 .contact-sub { color: rgba(255, 255, 255, 0.72); font-size: 1.1rem; max-width: 46ch; margin: 0 auto var(--s6); }
